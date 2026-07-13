@@ -1,0 +1,48 @@
+{
+  "_comment": "Mock EPFO data for development and demo purposes. Represents monthly ECR challan submissions for a sample MSME.",
+  "establishmentCode": "MH/MUM/12345",
+  "businessName": "Mehta Traders Pvt Ltd",
+  "state": "Maharashtra",
+  "industry": "Retail & Trading",
+  "summary": {
+    "totalEmployeeCount": 28,
+    "totalContributions": 12,
+    "lateContributions": 1,
+    "complianceRate": 0.917,
+    "totalEmployeeContribution": 378000,
+    "totalEmployerContribution": 453600,
+    "totalAmount": 831600
+  },
+  "contributions": [
+    {
+      "month": "2024-10",
+      "paidDate": "2024-11-13",
+      "dueDate": "2024-11-15",
+      "isLate": false,
+      "employeesCovered": 28,
+      "employeeContribution": 33600,
+      "employerContribution": 40320,
+      "totalAmount": 73920
+    },
+    {
+      "month": "2024-09",
+      "paidDate": "2024-10-14",
+      "dueDate": "2024-10-15",
+      "isLate": false,
+      "employeesCovered": 27,
+      "employeeContribution": 32400,
+      "employerContribution": 38880,
+      "totalAmount": 71280
+    },
+    {
+      "month": "2024-08",
+      "paidDate": "2024-09-20",
+      "dueDate": "2024-09-15",
+      "isLate": true,
+      "employeesCovered": 26,
+      "employeeContribution": 31200,
+      "employerContribution": 37440,
+      "totalAmount": 68640
+    }
+  ]
+}

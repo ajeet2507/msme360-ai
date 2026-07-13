@@ -1,0 +1,30 @@
+{
+  "_comment": "Mock Account Aggregator (AA) bank data in RBI AA framework format. Represents bank statement data fetched via consent-based AA flow.",
+  "_standard": "RBI Account Aggregator Framework (NBFC-AA license)",
+  "consentId": "consent-aa-demo-001",
+  "linkRefNumber": "linkref-demo-001",
+  "accountNumber": "XXXX XXXX 1234",
+  "bankName": "IDBI Bank",
+  "ifscCode": "IBKL0000001",
+  "accountType": "CURRENT",
+  "currency": "INR",
+  "periodStart": "2024-05-01",
+  "periodEnd": "2024-10-31",
+  "openingBalance": 250000,
+  "closingBalance": 418500,
+  "summary": {
+    "totalCredits": 6850000,
+    "totalDebits": 6681500,
+    "averageMonthlyBalance": 312000,
+    "averageMonthlyInflow": 1141667,
+    "averageMonthlyOutflow": 1113583
+  },
+  "monthlyBreakdown": [
+    { "month": "2024-05", "openingBalance": 250000, "closingBalance": 298000, "totalCredits": 980000, "totalDebits": 932000 },
+    { "month": "2024-06", "openingBalance": 298000, "closingBalance": 342000, "totalCredits": 1120000, "totalDebits": 1076000 },
+    { "month": "2024-07", "openingBalance": 342000, "closingBalance": 378000, "totalCredits": 1250000, "totalDebits": 1214000 },
+    { "month": "2024-08", "openingBalance": 378000, "closingBalance": 395000, "totalCredits": 1180000, "totalDebits": 1163000 },
+    { "month": "2024-09", "openingBalance": 395000, "closingBalance": 407000, "totalCredits": 1150000, "totalDebits": 1138000 },
+    { "month": "2024-10", "openingBalance": 407000, "closingBalance": 418500, "totalCredits": 1170000, "totalDebits": 1158500 }
+  ]
+}

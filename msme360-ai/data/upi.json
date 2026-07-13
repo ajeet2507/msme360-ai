@@ -1,0 +1,43 @@
+{
+  "_comment": "Mock UPI transaction data for development and demo purposes. Represents 3 months of UPI activity for a sample MSME.",
+  "upiId": "mehtaTraders@okaxis",
+  "businessName": "Mehta Traders Pvt Ltd",
+  "periodStart": "2024-08-01",
+  "periodEnd": "2024-10-31",
+  "summary": {
+    "totalTransactions": 247,
+    "totalCreditAmount": 1850000,
+    "totalDebitAmount": 1320000,
+    "netAmount": 530000,
+    "uniqueMerchants": 34,
+    "averageTransactionSize": 9393
+  },
+  "monthlyBreakdown": [
+    {
+      "month": "2024-08",
+      "credits": 580000,
+      "debits": 420000,
+      "transactionCount": 78,
+      "uniqueMerchants": 22
+    },
+    {
+      "month": "2024-09",
+      "credits": 640000,
+      "debits": 450000,
+      "transactionCount": 89,
+      "uniqueMerchants": 27
+    },
+    {
+      "month": "2024-10",
+      "credits": 630000,
+      "debits": 450000,
+      "transactionCount": 80,
+      "uniqueMerchants": 25
+    }
+  ],
+  "topMerchants": [
+    { "name": "Reliance Industries", "totalAmount": 250000, "transactionCount": 12 },
+    { "name": "Tata Chemicals", "totalAmount": 180000, "transactionCount": 8 },
+    { "name": "HDFC Bank EMI", "totalAmount": 95000, "transactionCount": 3 }
+  ]
+}

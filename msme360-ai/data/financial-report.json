@@ -1,0 +1,101 @@
+{
+  "_comment": "Mock complete financial report combining all data sources. Used for UI development, demo, and testing the score engine.",
+  "reportId": "demo-report-001",
+  "userId": "demo-user-001",
+  "createdAt": "2024-11-01T10:30:00.000Z",
+  "status": "COMPLETED",
+  "score": {
+    "overallScore": 72,
+    "gstComplianceScore": 68,
+    "cashFlowScore": 78,
+    "profitabilityScore": 71,
+    "epfoComplianceScore": 82,
+    "upiActivityScore": 65,
+    "scoreBand": "GOOD",
+    "generatedAt": "2024-11-01T10:32:00.000Z"
+  },
+  "breakdown": {
+    "totalScore": 72,
+    "previousTotalScore": 67,
+    "delta": 5,
+    "dimensions": [
+      {
+        "key": "gst_compliance",
+        "label": "GST Compliance",
+        "score": 68,
+        "weight": 0.25,
+        "weightedScore": 17,
+        "previousScore": 62,
+        "delta": 6,
+        "insights": ["2 late filings in the last 6 months", "ITC utilization at 74% — room for improvement"]
+      },
+      {
+        "key": "cash_flow",
+        "label": "Cash Flow Health",
+        "score": 78,
+        "weight": 0.25,
+        "weightedScore": 19.5,
+        "previousScore": 75,
+        "delta": 3,
+        "insights": ["Positive cash flow maintained for 6 consecutive months", "Average monthly surplus: ₹28,083"]
+      },
+      {
+        "key": "profitability",
+        "label": "Profitability",
+        "score": 71,
+        "weight": 0.20,
+        "weightedScore": 14.2,
+        "previousScore": 68,
+        "delta": 3,
+        "insights": ["Revenue growth of 12% vs same period last year", "Net margin at 8.3% — healthy for retail sector"]
+      },
+      {
+        "key": "epfo_compliance",
+        "label": "EPFO Compliance",
+        "score": 82,
+        "weight": 0.15,
+        "weightedScore": 12.3,
+        "previousScore": 79,
+        "delta": 3,
+        "insights": ["Only 1 late payment in last 12 months", "Employee count grew from 24 to 28 (stable workforce)"]
+      },
+      {
+        "key": "upi_activity",
+        "label": "UPI Activity",
+        "score": 65,
+        "weight": 0.15,
+        "weightedScore": 9.75,
+        "previousScore": 58,
+        "delta": 7,
+        "insights": ["Good transaction volume: 247 transactions in 3 months", "Credit-to-debit ratio: 1.40 (healthy)"]
+      }
+    ]
+  },
+  "aiSummary": "Mehta Traders shows a solid financial health score of 72 (Good band), with notable improvement of +5 points vs the previous period. Strongest area is EPFO compliance (82/100) reflecting a stable workforce. The biggest opportunity is GST compliance — addressing the late filing pattern could add 8-10 points. Cash flow is healthy with consistent monthly surpluses, providing good financial runway.",
+  "recommendations": [
+    {
+      "id": "rec-001",
+      "title": "Set up GST filing reminders",
+      "description": "You have filed 2 GSTR-3B returns late in the last 6 months. Set calendar reminders 7 days before the 20th of each month to avoid late fees and score penalties.",
+      "priority": "HIGH",
+      "estimatedImpact": "+5 to +8 score points",
+      "category": "gst_compliance"
+    },
+    {
+      "id": "rec-002",
+      "title": "Maximize ITC claims",
+      "description": "Your ITC utilization is at 74%. Review eligible input invoices — an additional 10-15% ITC utilization could reduce your tax outflow by ~₹46,000 annually.",
+      "priority": "MEDIUM",
+      "estimatedImpact": "+3 to +5 score points",
+      "category": "gst_compliance"
+    },
+    {
+      "id": "rec-003",
+      "title": "Diversify UPI merchant base",
+      "description": "UPI credits are concentrated in top 3 merchants (58% of volume). Diversifying your customer base reduces revenue concentration risk.",
+      "priority": "MEDIUM",
+      "estimatedImpact": "+4 to +6 score points",
+      "category": "upi_activity"
+    }
+  ]
+}

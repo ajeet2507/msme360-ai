@@ -1,0 +1,77 @@
+{
+  "_comment": "Mock GST data for development and demo purposes. Replace with real GSTN API or user-uploaded data in production.",
+  "_structure": "Represents parsed GSTR-1 / GSTR-3B filing history for a sample MSME",
+  "gstin": "27AABCM1234D1ZX",
+  "businessName": "Mehta Traders Pvt Ltd",
+  "state": "Maharashtra",
+  "filingHistory": [
+    {
+      "returnType": "GSTR-3B",
+      "period": "2024-10",
+      "filedDate": "2024-11-18",
+      "dueDate": "2024-11-20",
+      "isLate": false,
+      "taxPayable": 85000,
+      "itcClaimed": 62000,
+      "lateFee": 0
+    },
+    {
+      "returnType": "GSTR-3B",
+      "period": "2024-09",
+      "filedDate": "2024-10-22",
+      "dueDate": "2024-10-20",
+      "isLate": true,
+      "taxPayable": 91000,
+      "itcClaimed": 67000,
+      "lateFee": 50
+    },
+    {
+      "returnType": "GSTR-3B",
+      "period": "2024-08",
+      "filedDate": "2024-09-19",
+      "dueDate": "2024-09-20",
+      "isLate": false,
+      "taxPayable": 78000,
+      "itcClaimed": 59000,
+      "lateFee": 0
+    },
+    {
+      "returnType": "GSTR-3B",
+      "period": "2024-07",
+      "filedDate": "2024-08-20",
+      "dueDate": "2024-08-20",
+      "isLate": false,
+      "taxPayable": 95000,
+      "itcClaimed": 72000,
+      "lateFee": 0
+    },
+    {
+      "returnType": "GSTR-3B",
+      "period": "2024-06",
+      "filedDate": "2024-07-28",
+      "dueDate": "2024-07-20",
+      "isLate": true,
+      "taxPayable": 112000,
+      "itcClaimed": 81000,
+      "lateFee": 100
+    },
+    {
+      "returnType": "GSTR-1",
+      "period": "2024-10",
+      "filedDate": "2024-11-10",
+      "dueDate": "2024-11-11",
+      "isLate": false,
+      "taxPayable": 0,
+      "itcClaimed": 0,
+      "lateFee": 0
+    }
+  ],
+  "summary": {
+    "totalFilings": 6,
+    "lateFilings": 2,
+    "complianceRate": 0.667,
+    "totalTaxPaid": 461000,
+    "totalItcClaimed": 341000,
+    "totalLateFees": 150
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "summary": {
+    "financialScore": {
+      "score": 82,
+      "band": "Excellent",
+      "delta": 5
+    },
+    "loanEligibility": {
+      "status": "Eligible",
+      "subtitle": "Pre-approved up to ₹50L"
+    },
+    "revenue": {
+      "value": "₹12.4L",
+      "subtitle": "Avg over last 6 months",
+      "trend": {
+        "direction": "up",
+        "label": "12% vs last year"
+      }
+    },
+    "riskLevel": {
+      "level": "Medium",
+      "subtitle": "Customer concentration risk"
+    }
+  },
+  "riskData": {
+    "level": "Medium",
+    "score": 45,
+    "topRisks": [
+      {
+        "id": "1",
+        "title": "Customer Concentration",
+        "impact": "High reliance on top 3 clients (60% revenue)"
+      },
+      {
+        "id": "2",
+        "title": "Declining Margins",
+        "impact": "Net profit margin dropped 2% this quarter"
+      },
+      {
+        "id": "3",
+        "title": "Upcoming Compliance",
+        "impact": "Annual return filing due in 15 days"
+      }
+    ]
+  },
+  "aiInsights": {
+    "lastUpdated": "2 mins ago",
+    "insights": [
+      {
+        "id": "1",
+        "type": "positive",
+        "text": "Strong GST compliance maintained",
+        "detail": "GSTR-3B filed on time for 10 of the last 12 months",
+        "metric": "83% on-time"
+      },
+      {
+        "id": "2",
+        "type": "positive",
+        "text": "Stable revenue growth trend",
+        "detail": "Month-over-month revenue has grown consistently for 5 months",
+        "metric": "+12% YoY"
+      },
+      {
+        "id": "3",
+        "type": "warning",
+        "text": "Cash flow needs improvement",
+        "detail": "High expense-to-income ratio in August. Consider reducing operational costs.",
+        "metric": "Ratio: 0.87"
+      },
+      {
+        "id": "4",
+        "type": "opportunity",
+        "text": "ITC utilization can be optimised",
+        "detail": "You are claiming ~74% of eligible ITC. Full utilization could save ₹46K/year",
+        "metric": "Save ₹46K"
+      },
+      {
+        "id": "5",
+        "type": "positive",
+        "text": "EPFO compliance is excellent",
+        "detail": "All ECR challans submitted on time in the last 9 months",
+        "metric": "100% recent"
+      }
+    ]
+  }
+}
