@@ -1,0 +1,14 @@
+{
+  "hosting": {
+    "site": "msme360-ai",
+    "source": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "frameworksBackend": {
+      "region": "us-central1"
+    }
+  }
+}

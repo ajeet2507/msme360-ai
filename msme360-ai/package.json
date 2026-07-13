@@ -10,7 +10,8 @@
     "test": "vitest",
     "test:unit": "vitest run tests/unit/**/*.test.{ts,tsx}",
     "test:e2e": "playwright test",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "deploy": "firebase deploy"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -42,6 +43,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
+    "firebase-tools": "^15.23.0",
+    "msw": "^2.15.0",
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^2"
