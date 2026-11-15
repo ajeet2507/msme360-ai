@@ -12,6 +12,7 @@ import {
   User,
   Settings,
   Sparkles,
+  ArrowUpRight,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
@@ -27,6 +28,11 @@ import {
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/hooks/useAuth"
 import { ROUTES } from "@/lib/routes"
+import {
+  markNotificationRead,
+  subscribeToNotifications,
+  type AppNotification,
+} from "@/lib/notification-service"
 
 
 // ─── Theme Toggle ──────────────────────────────────────────────────────────────
@@ -78,7 +84,47 @@ function ThemeToggle() {
 // ─── Notification Bell ─────────────────────────────────────────────────────────
 
 function NotificationBell() {
-  const unreadCount = 3 // placeholder count
+  const router = useRouter()
+  const { user } = useAuth()
+  const [notificationData, setNotificationData] = React.useState<{
+    userId: string
+    items: AppNotification[]
+  }>({ userId: "", items: [] })
+  const [notificationError, setNotificationError] = React.useState("")
+  const notifications =
+    notificationData.userId === user?.uid ? notificationData.items : []
+
+  React.useEffect(() => {
+    if (!user?.uid) return
+
+    return subscribeToNotifications(
+      user.uid,
+      (items) => {
+        setNotificationData({ userId: user.uid, items })
+        setNotificationError("")
+      },
+      (error) => setNotificationError(error.message),
+    )
+  }, [user?.uid])
+
+  const unreadCount = notifications.filter((notification) => !notification.read).length
+
+  const openNotification = (notification: AppNotification) => {
+    router.push(
+      notification.link ??
+        `${ROUTES.NOTIFICATIONS}?id=${encodeURIComponent(notification.id)}`,
+    )
+
+    if (user && !notification.read) {
+      void markNotificationRead(user.uid, notification.id).catch((error: unknown) => {
+        setNotificationError(
+          error instanceof Error
+            ? error.message
+            : "Could not mark the notification as read.",
+        )
+      })
+    }
+  }
 
   return (
     <DropdownMenu
@@ -103,41 +149,48 @@ function NotificationBell() {
       <DropdownMenuLabel>Notifications</DropdownMenuLabel>
       <DropdownMenuSeparator />
 
-      {[
-        {
-          title: "Score Updated",
-          desc: "Your Financial Health Score improved by 5 points",
-          time: "2m ago",
-          type: "success" as const,
-        },
-        {
-          title: "Report Ready",
-          desc: "October 2024 report is ready to view",
-          time: "1h ago",
-          type: "info" as const,
-        },
-        {
-          title: "GST Due Soon",
-          desc: "GSTR-3B filing deadline in 3 days",
-          time: "3h ago",
-          type: "warning" as const,
-        },
-      ].map((n) => (
-        <DropdownMenuItem key={n.title} className="flex-col items-start gap-0.5 py-2.5">
-          <div className="flex w-full items-start justify-between gap-2">
-            <span className="font-medium text-sm">{n.title}</span>
-            <span className="text-[10px] text-muted-foreground shrink-0">{n.time}</span>
-          </div>
-          <span className="text-xs text-muted-foreground leading-snug">{n.desc}</span>
-          <Badge variant={n.type} className="mt-1 h-4 px-1.5 text-[10px]">
-            {n.type}
-          </Badge>
-        </DropdownMenuItem>
-      ))}
+      {notificationError && (
+        <p role="alert" className="px-3 py-2 text-xs text-destructive">
+          Could not load notifications.
+        </p>
+      )}
+      {notifications.length === 0 ? (
+        <p className="px-3 py-4 text-center text-xs text-muted-foreground">
+          {notificationError ? "Notifications are unavailable." : "You're all caught up."}
+        </p>
+      ) : (
+        notifications.slice(0, 5).map((notification) => (
+          <DropdownMenuItem
+            key={notification.id}
+            onClick={() => openNotification(notification)}
+            className={cn(
+              "flex-col items-start gap-0.5 py-2.5",
+              !notification.read && "bg-muted/50",
+            )}
+          >
+            <div className="flex w-full items-start justify-between gap-2">
+              <span className="font-medium text-sm">{notification.title}</span>
+              {!notification.read && (
+                <span className="mt-1 size-2 shrink-0 rounded-full bg-primary" />
+              )}
+            </div>
+            <span className="text-xs text-muted-foreground leading-snug">
+              {notification.message}
+            </span>
+            <Badge variant={notification.type} className="mt-1 h-4 px-1.5 text-[10px]">
+              {notification.type}
+            </Badge>
+          </DropdownMenuItem>
+        ))
+      )}
 
       <DropdownMenuSeparator />
-      <DropdownMenuItem className="justify-center text-primary font-medium">
+      <DropdownMenuItem
+        onClick={() => router.push(ROUTES.NOTIFICATIONS)}
+        className="justify-center text-primary font-medium"
+      >
         View all notifications
+        <ArrowUpRight className="size-3.5" />
       </DropdownMenuItem>
     </DropdownMenu>
   )

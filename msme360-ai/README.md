@@ -61,8 +61,23 @@ npm install
 ### 2. Configure Environment
 ```bash
 cp .env.local.example .env.local
-# Fill in Firebase + Gemini API keys in .env.local
+# Copy the Firebase web app values from Firebase Console > Project settings > Your apps.
+# Set GEMINI_API_KEY if you use the Gemini-powered features.
 ```
+
+For Firebase Authentication, use the API key and other values from the same Firebase web app.
+Replace every placeholder in `.env.local`, enable the sign-in providers you use in Firebase
+Console, and restart the Next.js server after changing environment variables. A Firebase
+`auth/invalid-api-key` error means `NEXT_PUBLIC_FIREBASE_API_KEY` is missing, incorrect, or
+does not belong to that web app.
+
+In-app notifications are stored in Cloud Firestore under each user's
+`users/{uid}/notifications` collection. Create a Firestore database in Firebase Console,
+then deploy the repository's user-scoped notification rules with
+`firebase deploy --project msme360-ai-1d022 --only firestore:rules`. The app currently creates a notification when a
+report is generated (if report notifications are enabled in Settings). This is in-app
+notification delivery; browser/device push notifications require separate Firebase Cloud
+Messaging setup and a trusted message sender.
 
 ### 3. Run Development Server
 ```bash

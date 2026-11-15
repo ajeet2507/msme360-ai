@@ -2,9 +2,13 @@ import { useState, useEffect } from "react";
 import type { FinancialReport, ReportFiltersState, ReportType } from "@/types/report";
 import { generateReport, generateInitialReports } from "@/lib/report-generator";
 import { ReportService } from "@/lib/report-service";
+import { SettingsService } from "@/lib/settings-service";
+import { createNotification } from "@/lib/notification-service";
+import { useAuth } from "@/hooks/useAuth";
 import toast from "react-hot-toast";
 
 export function useReports() {
+  const { user } = useAuth();
   const [reports, setReports] = useState<FinancialReport[]>([]);
   const [filters, setFilters] = useState<ReportFiltersState>({
     search: "",
@@ -90,6 +94,19 @@ export function useReports() {
       const newReport = generateReport({ reportType: type });
       ReportService.addReport(newReport);
       toast.success("New report generated successfully");
+      if (user && SettingsService.getSettings().notifications.reportGenerated) {
+        try {
+          await createNotification(user.uid, {
+            title: "Report ready",
+            message: `${newReport.name} is ready to view.`,
+            type: "success",
+            link: `/reports?reportId=${encodeURIComponent(newReport.id)}`,
+          });
+        } catch (error) {
+          console.error("Could not save report notification to Firebase:", error);
+          toast.error("Report created, but its notification could not be saved.");
+        }
+      }
     } catch (e) {
       toast.error("Failed to generate report");
     } finally {

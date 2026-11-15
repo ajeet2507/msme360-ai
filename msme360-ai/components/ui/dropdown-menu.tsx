@@ -36,6 +36,11 @@ function DropdownMenu({ trigger, children, align = "right", className }: Dropdow
     <div ref={ref} className="relative">
       <div onClick={() => setOpen(!open)}>{trigger}</div>
       <div
+        onClick={(event) => {
+          if ((event.target as HTMLElement).closest("button")) {
+            setOpen(false)
+          }
+        }}
         className={cn(
           "absolute z-50 mt-2 min-w-48 rounded-xl border border-border bg-popover p-1 shadow-xl",
           "transition-all duration-150 origin-top",

@@ -2,15 +2,22 @@
 "use client";
 
 import React, { createContext, useEffect, useState, ReactNode } from "react";
-import { useRouter } from "next/navigation";
-import { AuthUser, login as firebaseLogin, logout as firebaseLogout, getCurrentUser, onAuthStateChangedListener } from "@/lib/auth";
-import { ROUTES } from "@/lib/routes";
+import {
+  AuthUser,
+  login as firebaseLogin,
+  logout as firebaseLogout,
+  onAuthStateChangedListener,
+  signInWithGoogle as firebaseGoogleSignIn,
+  signup as firebaseSignup,
+} from "@/lib/auth";
 
 interface AuthContextProps {
   user: AuthUser | null;
   isAuthenticated: boolean;
   loading: boolean;
   login: (email: string, password: string) => Promise<void>;
+  signup: (email: string, password: string) => Promise<void>;
+  signInWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -20,11 +27,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isAuth, setIsAuth] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(true);
-  const router = useRouter();
 
   // Listen to Firebase auth state changes
   useEffect(() => {
-    setLoading(true);
     const unsubscribe = onAuthStateChangedListener((usr) => {
       console.log('Auth state changed, user:', usr ? usr.email : 'null');
       setUser(usr);
@@ -34,17 +39,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => unsubscribe();
   }, []);
 
-  const login = async (email: string, password: string) => {
+  const runAuthAction = async (action: () => Promise<unknown>) => {
     setLoading(true);
     try {
-      await firebaseLogin(email, password);
-      console.log('Login request sent – awaiting Firebase auth state...');
+      await action();
     } catch (error) {
-      console.error('Login error:', error);
       setLoading(false);
       throw error;
     }
   };
+
+  const login = (email: string, password: string) =>
+    runAuthAction(() => firebaseLogin(email, password));
+  const signup = (email: string, password: string) =>
+    runAuthAction(() => firebaseSignup(email, password));
+  const signInWithGoogle = () =>
+    runAuthAction(() => firebaseGoogleSignIn());
 
   const logout = async () => {
     console.log('Initiating logout...');
@@ -56,7 +66,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated: isAuth, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated: isAuth, loading, login, signup, signInWithGoogle, logout }}>
       {children}
     </AuthContext.Provider>
   );
